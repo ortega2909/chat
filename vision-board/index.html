@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My 2027 Vision Board</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, private, encouraging; a board you open with coffee, not a dashboard.
+   IDEA: a night sky you fill in. Every goal is a constellation, every finished step lights one star.
+   PICTURE: the live sky at the top, drawn from your real progress, then goal cards you swipe.
+   COLOUR and TYPE: plum-black night in both themes, white ink, rose for lit stars, dusk for the rest. Instrument Serif + Inter.
+   LAYOUT: sky band full width; below it today's three steps beside the goal carousel; assistant slides in from the right. */
+:root{color-scheme:dark;--bg:#1a0f1f;--panel:#241628;--panel2:#2e1d33;--ink:#fff;--mute:rgba(255,255,255,.68);--line:rgba(255,255,255,.12);--rose:#ff8fa3;--dusk:#8f7aa8;--serif:"Instrument Serif",Georgia,serif}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+.band{padding:clamp(20px,3vw,40px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{padding-bottom:0}
+.top{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;justify-content:space-between}
+h1{font:400 clamp(36px,6vw,52px)/1.05 var(--serif);margin:0;text-wrap:balance}
+h1 i{color:var(--rose)}
+.sub{color:var(--mute);margin:6px 0 0}
+.btn{min-height:44px;padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:var(--panel);transition:background .15s}
+.btn:hover{background:var(--panel2)}
+.btn.primary{background:var(--rose);color:#2a0d16;border-color:var(--rose);font-weight:600}
+.btn.primary:hover{background:#ffa7b7}
+.btn.small{min-height:36px;padding:6px 14px;font-size:14px}
+.btn:disabled{opacity:.5;cursor:default}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.sky{position:relative;height:clamp(300px,34vw,360px);margin-top:20px;border-radius:24px;overflow:hidden;background:radial-gradient(120% 90% at 70% 0%,#3a2240 0%,#1f1224 55%,#150b19 100%);border:1px solid var(--line)}
+.sky svg{position:absolute;inset:0;width:100%;height:100%}
+.tally{position:absolute;left:20px;top:14px;display:flex;gap:22px;flex-wrap:wrap;pointer-events:none}
+.tally b{display:block;font:400 clamp(30px,4vw,40px)/1 var(--serif)}
+.tally span{font-size:13px;color:var(--mute)}
+.main{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;align-items:start}
+@media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:22px}
+h2{font:400 32px/1.1 var(--serif);margin:0}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.date{color:var(--mute);font-size:14px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.step{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px;border-radius:16px;background:var(--panel2)}
+.step.done .txt{color:var(--mute)}.step.done .t{text-decoration:line-through;text-decoration-color:var(--rose)}
+.star{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:transparent;display:grid;place-items:center;padding:0}
+.star svg{width:26px;height:26px;fill:none;stroke:var(--dusk);stroke-width:1.6}
+.step.done .star{background:rgba(255,143,163,.14);border-color:var(--rose)}
+.step.done .star svg{fill:var(--rose);stroke:var(--rose);filter:drop-shadow(0 0 6px var(--rose))}
+.pop{animation:pop .6s ease-out}
+@keyframes pop{0%{transform:scale(.4)}60%{transform:scale(1.25)}100%{transform:scale(1)}}
+.txt{font-size:16px}
+.tag{display:block;font-size:13px;color:var(--rose);margin-bottom:2px}
+.swap{border:0;background:none;color:var(--mute);font-size:13px;min-height:44px;padding:0 6px}
+.swap:hover{color:var(--ink)}
+.tools{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+select{min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);padding:0 14px;font-size:16px}
+.note{font-size:13px;color:var(--mute);margin:12px 0 0}
+.carousel{position:relative}
+.track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.card{flex:0 0 min(100%,520px);scroll-snap-align:start;border-radius:22px;padding:24px;min-height:360px;display:flex;flex-direction:column;gap:12px;border:1px solid var(--line);background:linear-gradient(160deg,var(--c1),var(--c2))}
+.card .area{font-size:14px;color:var(--rose);font-weight:500}
+.card h3{font:400 clamp(30px,4vw,40px)/1.05 var(--serif);margin:0;text-wrap:balance}
+.card p.vision{font:italic 400 20px/1.35 var(--serif);color:rgba(255,255,255,.86);margin:0}
+.card .mini{height:90px}
+.card .mini svg{width:100%;height:100%}
+.card .meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center;margin-top:auto}
+.card .count{font-size:14px;color:var(--mute)}
+.card details{font-size:15px}
+.card summary{cursor:pointer;color:var(--mute);min-height:32px}
+.card ol{margin:6px 0 0;padding-left:20px;color:rgba(255,255,255,.85)}
+.card.add{align-items:center;justify-content:center;text-align:center;background:transparent;border-style:dashed}
+.nav{display:flex;gap:8px;align-items:center}
+.nav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--panel2)}
+.dots{display:flex;gap:6px;justify-content:center;margin-top:12px}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--rose)}
+/* assistant */
+.drawer{position:fixed;inset:0 0 0 auto;width:min(440px,100%);background:#20132a;border-left:1px solid var(--line);transform:translateX(105%);transition:transform .25s ease;display:flex;flex-direction:column;z-index:20;box-shadow:-20px 0 60px rgba(0,0,0,.4)}
+.drawer.open{transform:none}body:has(.drawer.open) .fab{display:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-bottom:1px solid var(--line)}
+.dh h2{font-size:28px}
+.msgs{flex:1;overflow-y:auto;padding:16px 18px;display:flex;flex-direction:column;gap:12px}
+.m{padding:12px 14px;border-radius:16px;white-space:pre-wrap;max-width:92%;font-size:15px}
+.m.me{align-self:flex-end;background:var(--rose);color:#2a0d16}
+.m.ai{align-self:flex-start;background:var(--panel2)}
+.m.sys{align-self:center;background:none;color:var(--mute);font-size:13px;text-align:center}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:0 18px 10px;scrollbar-width:none}
+.chips button{flex:none;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:8px 12px;font-size:14px;min-height:40px}
+form.ask{display:flex;gap:8px;padding:12px 18px 18px;border-top:1px solid var(--line)}
+form.ask textarea{flex:1;resize:none;height:48px;border-radius:14px;border:1px solid var(--line);background:var(--panel);padding:12px;font-size:16px}
+.fab{position:fixed;right:max(16px,3vw);bottom:max(16px,3vh);z-index:10;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+dialog{border:1px solid var(--line);border-radius:22px;background:#241628;color:var(--ink);width:min(560px,94vw);padding:24px}
+dialog::backdrop{background:rgba(10,4,12,.7)}
+label{display:block;font-size:14px;color:var(--mute);margin:12px 0 4px}
+dialog input,dialog textarea{width:100%;border-radius:12px;border:1px solid var(--line);background:var(--panel2);padding:10px 12px;font-size:16px}
+dialog textarea{min-height:110px;resize:vertical}
+.drow{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:18px}
+.chk{display:flex;gap:8px;align-items:center;color:var(--mute);font-size:14px;margin-top:10px}
+.chk input{width:auto}
+@media(prefers-reduced-motion:reduce){.pop{animation:none}.drawer{transition:none}}
+@media(max-width:600px){main.band{padding-bottom:90px}.fab{padding:10px 16px}.step{grid-template-columns:44px minmax(0,1fr)}.swap{grid-column:2;justify-self:start;min-height:32px;padding:0}.star{width:44px;height:44px}.card{padding:20px;min-height:320px}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>My 2027, <i>written in the stars</i></h1>
+      <p class="sub">Swipe through the life you're building. Do three small things a day. Watch your sky fill up.</p>
+    </div>
+    <div class="actions">
+      <button class="btn" id="buildBtn">Build my board with Claude</button>
+      <button class="btn primary" id="askBtn">Ask my assistant</button>
+    </div>
+  </div>
+  <div class="sky" id="sky" role="img" aria-label="Your progress sky: one constellation per goal, one lit star per finished step"><svg id="skySvg"></svg>
+    <div class="tally"><div><b id="tStars">0</b><span>stars lit</span></div><div><b id="tStreak">0</b><span>day streak</span></div><div><b id="tToday">0/3</b><span>done today</span></div></div>
+  </div>
+</div></header>
+
+<main class="band"><div class="wrap main">
+  <section class="panel" aria-labelledby="todayH">
+    <div class="ph"><h2 id="todayH">Today's three</h2><span class="date" id="dateLbl"></span></div>
+    <ul class="steps" id="steps"></ul>
+    <div class="tools">
+      <select id="energy" aria-label="Time I have today"><option value="15 minutes">I have 15 min</option><option value="30 minutes" selected>I have 30 min</option><option value="an hour">I have an hour</option><option value="very little energy">Low-energy day</option></select>
+      <button class="btn small" id="freshBtn">Fresh steps from Claude</button>
+    </div>
+    <p class="note" id="syncNote">Saved in this browser.</p>
+  </section>
+
+  <section aria-labelledby="goalsH">
+    <div class="ph"><h2 id="goalsH">My goals</h2>
+      <div class="nav"><button id="prev" aria-label="Previous goal">&#8592;</button><button id="next" aria-label="Next goal">&#8594;</button></div></div>
+    <div class="carousel"><div class="track" id="track" tabindex="0" aria-label="Goal cards"></div></div>
+    <div class="dots" id="dots"></div>
+    <p class="note" id="sampleNote">These are sample goals. Swap in your own with Edit, or tap “Build my board with Claude” and just tell it what you want 2027 to look like.</p>
+  </section>
+</div></main>
+
+<button class="btn primary fab" id="fab">✦ Ask my assistant</button>
+
+<aside class="drawer" id="drawer" aria-label="Assistant">
+  <div class="dh"><h2>Your assistant</h2><button class="btn small" id="closeD">Close</button></div>
+  <div class="msgs" id="msgs" aria-live="polite"></div>
+  <div class="chips" id="chips"></div>
+  <form class="ask" id="askForm"><textarea id="askIn" placeholder="Ask for help with any goal…" aria-label="Message"></textarea><button class="btn primary" type="submit">Send</button></form>
+</aside>
+
+<dialog id="editD"><form id="editF" method="dialog">
+  <h2 id="editH">Edit goal</h2>
+  <label for="fArea">Life area</label><input id="fArea" maxlength="30" placeholder="Business, Health, Family…">
+  <label for="fTitle">Goal</label><input id="fTitle" maxlength="80" required>
+  <label for="fVision">How it feels when it's real</label><input id="fVision" maxlength="160">
+  <label for="fSteps">Small steps (one per line, 10–30 minutes each)</label><textarea id="fSteps"></textarea>
+  <div class="drow"><button class="btn" type="button" id="delBtn">Delete goal</button><div class="actions"><button class="btn" type="button" id="cancelE">Cancel</button><button class="btn primary" type="submit">Save</button></div></div>
+</form></dialog>
+
+<dialog id="buildD"><form id="buildF" method="dialog">
+  <h2>Tell Claude your 2027</h2>
+  <label for="dump">Brain-dump everything: goals, dreams, what your days look like, how much time you really have.</label>
+  <textarea id="dump" style="min-height:170px" placeholder="I want to grow my business, get back to running, take the kids somewhere new every month, and finally get our savings in order. I work full time and have about 30 minutes most evenings…"></textarea>
+  <label class="chk"><input type="checkbox" id="replace" checked> Replace my current goals</label>
+  <p class="note" id="buildMsg"></p>
+  <div class="drow"><span></span><div class="actions"><button class="btn" type="button" id="cancelB">Cancel</button><button class="btn primary" type="submit" id="buildGo">Build my board</button></div></div>
+</form></dialog>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const dayNum=s=>Math.round(new Date(s+'T12:00:00').getTime()/864e5);
+const uid=()=>'g'+Math.random().toString(36).slice(2,9);
+const PER=10; // stars per constellation
+const HUES=[['#3b1f45','#22132a'],['#43213a','#241427'],['#2c2347','#1b1429'],['#3d2a3a','#221522'],['#33204a','#1d1229'],['#40233f','#211327']];
+const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>';
+
+const SEED={sample:true,updated:0,day:'',items:[],stars:{},days:{},goals:[
+ {id:'g1',area:'Business',title:'Launch my signature program',vision:'A full first cohort, and a waitlist for the next one.',steps:['Write the one-sentence promise of the program','List 10 women who would love this and why','Outline the 4 modules on one page','Record a 60-second video about who it is for','Draft the sales page headline and 3 bullets','Send 3 personal invites to the waitlist']},
+ {id:'g2',area:'Health',title:'Feel strong in my body',vision:'Moving four mornings a week before the house wakes up.',steps:['Lay out workout clothes tonight','Do a 15-minute walk at lunch','Book two workouts into the calendar','Drink a full bottle of water before noon','Try one 20-minute strength video','Go to bed 30 minutes earlier']},
+ {id:'g3',area:'Family',title:'One adventure a month with the kids',vision:'A photo album of twelve small adventures by December.',steps:['Ask the kids for 5 places they want to go','Pick this month’s adventure and put it on the calendar','Look up opening hours and cost','Pack an adventure bag for the car','Print one photo from the last adventure']},
+ {id:'g4',area:'Money',title:'Six months of savings',vision:'An emergency fund that lets me breathe.',steps:['Check this month’s spending in 10 minutes','Set up an automatic transfer on payday','Cancel one subscription I do not use','Write down my savings number for the year','Move any windfall straight to savings']},
+ {id:'g5',area:'Career',title:'Lead the AI rollout at work',vision:'Known as the person who made work easier for my team.',steps:['Note 3 tasks at work that eat my time','Try one AI tool on one of those tasks','Share a 5-minute tip with one teammate','Draft a one-page pilot proposal','Ask my manager for 15 minutes to pitch it']}
+]};
+
+let S;try{S=JSON.parse(localStorage.getItem('vision27'))}catch(e){}
+if(!S||!Array.isArray(S.goals))S=structuredClone(SEED);
+let ref=null,writing=false,pending=false,saveT;
+
+function persist(){
+  S.updated=Date.now();
+  try{localStorage.setItem('vision27',JSON.stringify(S))}catch(e){}
+  if(!ref)return;
+  clearTimeout(saveT);saveT=setTimeout(flush,600);
+}
+async function flush(){
+  if(writing){pending=true;return}
+  writing=true;
+  try{await ref.set(JSON.parse(JSON.stringify(S)));$('syncNote').textContent='Saved to your Claude account, so it follows you to any device.'}
+  catch(e){$('syncNote').textContent='Saved in this browser (account sync is unavailable right now).'}
+  writing=false;if(pending){pending=false;flush()}
+}
+
+const goal=id=>S.goals.find(g=>g.id===id);
+function pickDay(){
+  const gs=S.goals.filter(g=>g.steps.length);if(!gs.length)return[];
+  const n=dayNum(today()),out=[];
+  for(let k=0;k<Math.min(3,gs.length);k++){const g=gs[(n+k)%gs.length];out.push({gid:g.id,text:g.steps[Math.floor(n/gs.length+k)%g.steps.length],done:false})}
+  while(out.length<3&&gs.length){const g=gs[out.length%gs.length];out.push({gid:g.id,text:g.steps[(n+out.length)%g.steps.length],done:false})}
+  return out;
+}
+function ensureDay(){if(S.day!==today()){S.day=today();S.items=pickDay();return true}return false}
+function lit(gid){return S.stars[gid]||0}
+function streak(){let n=0,d=dayNum(today());const has=x=>(S.days[x]||0)>0;
+  const key=v=>{const t=new Date(v*864e5);return t.getUTCFullYear()+'-'+pad(t.getUTCMonth()+1)+'-'+pad(t.getUTCDate())};
+  if(!has(key(d)))d--;while(has(key(d))){n++;d--}return n}
+
+// seeded random for star positions
+function rng(seed){let h=2166136261;for(const c of seed)h=Math.imul(h^c.charCodeAt(0),16777619);return()=>{h=Math.imul(h^(h>>>15),2246822507);h=Math.imul(h^(h>>>13),3266489909);return((h^=h>>>16)>>>0)/4294967296}}
+function shape(id){const r=rng(id),pts=[];let a=r()*6.28;for(let i=0;i<PER;i++){a+=0.5+r()*1.3;const d=.25+r()*.75;pts.push([.5+Math.cos(a)*d*.5,.5+Math.sin(a)*d*.5])}return pts}
+function constellation(g,x,y,w,h,fresh,label){
+  const pts=shape(g.id).map(([a,b])=>[x+a*w,y+b*h]),on=Math.min(lit(g.id),PER),full=lit(g.id)>=PER;let s='';
+  for(let i=1;i<on;i++)s+=`<line x1="${pts[i-1][0]}" y1="${pts[i-1][1]}" x2="${pts[i][0]}" y2="${pts[i][1]}" stroke="#ff8fa3" stroke-opacity=".45" stroke-width="1.2"/>`;
+  for(let i=Math.max(on,1);i<PER;i++)s+=`<line x1="${pts[i-1][0]}" y1="${pts[i-1][1]}" x2="${pts[i][0]}" y2="${pts[i][1]}" stroke="#8f7aa8" stroke-opacity=".28" stroke-dasharray="2 4"/>`;
+  pts.forEach((p,i)=>{const L=i<on;s+=`<circle cx="${p[0]}" cy="${p[1]}" r="${L?4.5:2.8}" fill="${L?'#ff8fa3':'#b9a6cf'}" ${L?'filter="url(#glow)"':'fill-opacity=".75"'} ${L&&fresh&&i===on-1?'class="pop" style="transform-origin:'+p[0]+'px '+p[1]+'px"':''}/>`});
+  if(full)s+=`<circle cx="${x+w/2}" cy="${y+h/2}" r="${Math.min(w,h)*.55}" fill="none" stroke="#ff8fa3" stroke-opacity=".35" stroke-dasharray="2 5"/>`;
+  if(label)s+=`<text x="${x+w/2}" y="${y+h+18}" text-anchor="middle" fill="rgba(255,255,255,.75)" font-size="13" font-family="Inter,sans-serif">${esc(label)}</text>`;
+  return s;
+}
+let freshGid=null;
+const sky=$('sky'),svg=$('skySvg');
+function drawSky(){
+  const W=sky.clientWidth,H=sky.clientHeight;if(!W)return;
+  const r=rng('sky'+W);let s='<defs><filter id="glow" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>';
+  for(let i=0;i<Math.round(W*H/2600);i++)s+=`<circle cx="${r()*W}" cy="${r()*H}" r="${r()*1.1+.3}" fill="#fff" fill-opacity="${r()*.4+.1}"/>`;
+  const gs=S.goals,narrow=W<560,cols=narrow?Math.min(3,Math.ceil(gs.length/2))||1:Math.max(gs.length,1),rows=Math.ceil(gs.length/cols)||1;
+  const top=narrow?84:88,bottom=narrow?30:34,cw=W/cols,ch=(H-top-bottom)/rows;
+  gs.forEach((g,i)=>{const c=i%cols,ro=Math.floor(i/cols),w=Math.min(cw*.78,170),h=Math.max(ch-(narrow?26:30),40);
+    const lbl=narrow?g.area.slice(0,10):(cw<150?g.area:g.area+' · '+lit(g.id));
+    s+=constellation(g,c*cw+(cw-w)/2,top+ro*ch,w,h,g.id===freshGid,lbl)});
+  svg.innerHTML=s;
+}
+const skyRO=new ResizeObserver(drawSky);skyRO.observe(sky);
+
+function renderStats(){
+  const total=Object.values(S.stars).reduce((a,b)=>a+b,0),done=S.items.filter(i=>i.done).length;
+  $('tStars').textContent=total;$('tStreak').textContent=streak();$('tToday').textContent=done+'/'+S.items.length;
+}
+function renderToday(){
+  $('dateLbl').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
+  const ul=$('steps');
+  if(!S.items.length){ul.innerHTML='<li class="note">Add a goal with a few small steps and your daily three will appear here.</li>';return}
+  ul.innerHTML=S.items.map((it,i)=>{const g=goal(it.gid);return `<li class="step${it.done?' done':''}">
+    <button class="star" data-t="${i}" aria-pressed="${it.done}" aria-label="${it.done?'Mark not done':'Mark done and light a star'}">${STAR}</button>
+    <div class="txt"><span class="tag">${esc(g?g.title:'Extra step')}</span><span class="t">${esc(it.text)}</span></div>
+    ${it.done?'':`<button class="swap" data-s="${i}">Swap</button>`}</li>`}).join('');
+}
+function renderCards(){
+  $('sampleNote').hidden=!S.sample;
+  $('track').innerHTML=S.goals.map((g,i)=>{const [c1,c2]=HUES[i%HUES.length],n=lit(g.id);
+    return `<article class="card" style="--c1:${c1};--c2:${c2}" data-i="${i}">
+      <span class="area">${esc(g.area)}</span><h3>${esc(g.title)}</h3>
+      ${g.vision?`<p class="vision">“${esc(g.vision)}”</p>`:''}
+      <div class="mini"><svg viewBox="0 0 400 90" preserveAspectRatio="xMidYMid meet"><defs><filter id="glow${i}" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>${constellation(g,140,5,120,80,false,'').replaceAll('url(#glow)','url(#glow'+i+')')}</svg></div>
+      <details><summary>${g.steps.length} small steps</summary><ol>${g.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol></details>
+      <div class="meta"><span class="count">${n} ${n===1?'star':'stars'} lit${n>=PER?' · constellation complete':''}</span>
+      <div class="actions"><button class="btn small" data-e="${g.id}">Edit</button><button class="btn small primary" data-p="${g.id}">Plan with Claude</button></div></div></article>`}).join('')+
+    `<article class="card add"><h3>Add a dream</h3><p class="sub">Every goal becomes a constellation.</p><button class="btn primary" data-e="new">Add a goal</button></article>`;
+  renderDots();
+}
+function cardIndex(){const t=$('track'),c=t.querySelector('.card');if(!c)return 0;return Math.round(t.scrollLeft/(c.offsetWidth+16))}
+function renderDots(){const n=S.goals.length+1,k=cardIndex();$('dots').innerHTML=Array.from({length:n},(_,i)=>`<i class="${i===k?'on':''}"></i>`).join('')}
+function go(d){const t=$('track'),cs=t.querySelectorAll('.card'),k=Math.max(0,Math.min(cs.length-1,cardIndex()+d));cs[k]?.scrollIntoView({behavior:'smooth',block:'nearest',inline:'start'})}
+function render(){renderStats();renderToday();renderCards();drawSky()}
+
+$('track').addEventListener('scroll',()=>{clearTimeout(window._dt);window._dt=setTimeout(renderDots,80)});
+$('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);
+$('track').addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(1)}if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}});
+
+$('steps').addEventListener('click',e=>{
+  const t=e.target.closest('[data-t]'),sw=e.target.closest('[data-s]');
+  if(t){const it=S.items[+t.dataset.t];it.done=!it.done;const d=it.done?1:-1;
+    if(goal(it.gid))S.stars[it.gid]=Math.max(0,lit(it.gid)+d);
+    S.days[today()]=Math.max(0,(S.days[today()]||0)+d);
+    const keys=Object.keys(S.days).sort();while(keys.length>120)delete S.days[keys.shift()];
+    freshGid=it.done?it.gid:null;persist();render();
+    if(it.done){const b=$('steps').querySelector(`[data-t="${t.dataset.t}"]`);b.classList.add('pop');b.focus()}
+    freshGid=null}
+  if(sw){const it=S.items[+sw.dataset.s],g=goal(it.gid);if(!g)return;
+    const others=g.steps.filter(s=>!S.items.some(x=>x.text===s));
+    const alt=S.goals.filter(x=>x.steps.length);
+    if(others.length)it.text=others[Math.floor(Math.random()*others.length)];
+    else{const ng=alt[Math.floor(Math.random()*alt.length)];it.gid=ng.id;it.text=ng.steps[Math.floor(Math.random()*ng.steps.length)]}
+    persist();renderToday()}
+});
+
+// edit dialog
+let editing=null;
+$('track').addEventListener('click',e=>{
+  const ed=e.target.closest('[data-e]'),pl=e.target.closest('[data-p]');
+  if(ed){editing=ed.dataset.e;const g=goal(editing)||{area:'',title:'',vision:'',steps:[]};
+    $('editH').textContent=editing==='new'?'New goal':'Edit goal';$('delBtn').hidden=editing==='new';
+    $('fArea').value=g.area;$('fTitle').value=g.title;$('fVision').value=g.vision||'';$('fSteps').value=g.steps.join('\n');$('editD').showModal()}
+  if(pl){const g=goal(pl.dataset.p);openD();send(`Help me make real progress on my goal “${g.title}” this week. Give me a simple plan that fits around a full-time job and family.`)}
+});
+$('editF').addEventListener('submit',e=>{e.preventDefault();
+  const v={area:$('fArea').value.trim()||'Life',title:$('fTitle').value.trim(),vision:$('fVision').value.trim(),steps:$('fSteps').value.split('\n').map(s=>s.trim()).filter(Boolean).slice(0,30)};
+  if(!v.title)return;
+  if(editing==='new'){S.goals.push({id:uid(),...v})}else Object.assign(goal(editing),v);
+  S.sample=false;if(!S.items.length)S.items=pickDay();persist();render();$('editD').close();
+  if(editing==='new')setTimeout(()=>go(99),50)});
+$('cancelE').onclick=()=>$('editD').close();
+$('delBtn').onclick=()=>{S.goals=S.goals.filter(g=>g.id!==editing);delete S.stars[editing];S.items=S.items.filter(i=>i.gid!==editing||i.done);S.sample=false;persist();render();$('editD').close()};
+
+// Claude
+let sample=null;
+const ctx=()=>`You are a warm, practical personal assistant inside the user's 2027 interactive vision board. They are busy (work, family, and often a business on the side), so favor small, concrete actions of 10 to 30 minutes, and be encouraging without being saccharine. Keep answers short and skimmable, plain text with simple dashes for lists, no markdown headings.
+Today is ${new Date().toDateString()}.
+Their goals:\n${S.goals.map(g=>`- [${g.area}] ${g.title}${g.vision?' (vision: '+g.vision+')':''}; ${lit(g.id)} steps done so far`).join('\n')}
+Today's steps:\n${S.items.map(i=>`- ${i.done?'[done]':'[ ]'} ${i.text} (${goal(i.gid)?.title||'extra'})`).join('\n')||'none'}
+You can add a step to today's list with add_to_today, or save new small steps to a goal with add_steps_to_goal, when the user asks or clearly agrees.`;
+const findGoal=t=>{t=String(t||'').toLowerCase();return S.goals.find(g=>g.title.toLowerCase()===t)||S.goals.find(g=>t&&(g.title.toLowerCase().includes(t)||t.includes(g.title.toLowerCase())))||S.goals.find(g=>g.area.toLowerCase()===t)};
+const TOOLS=[
+ {name:'add_to_today',description:'Add one small step to today\'s checklist on the vision board.',inputSchema:{type:'object',properties:{goal_title:{type:'string'},text:{type:'string'}},required:['text']},
+  execute({goal_title,text}){if(S.items.length>=6)throw new Error('Today already has 6 steps');const g=findGoal(goal_title);S.items.push({gid:g?g.id:'extra',text:String(text).slice(0,160),done:false});persist();render();return{ok:true,added_to:g?g.title:'extra'}}},
+ {name:'add_steps_to_goal',description:'Save new small steps into a goal\'s step bank so they rotate into future days.',inputSchema:{type:'object',properties:{goal_title:{type:'string'},steps:{type:'array',items:{type:'string'}}},required:['goal_title','steps']},
+  execute({goal_title,steps}){const g=findGoal(goal_title);if(!g)throw new Error('No goal with that title');g.steps.push(...steps.map(s=>String(s).slice(0,160)).slice(0,10));persist();render();return{ok:true,goal:g.title,total_steps:g.steps.length}}}
+];
+let chat=[],busy=false;
+const msgs=$('msgs');
+function bubble(cls,text){const d=document.createElement('div');d.className='m '+cls;d.textContent=text;msgs.append(d);msgs.scrollTop=msgs.scrollHeight;return d}
+async function send(text){
+  if(busy||!text.trim())return;
+  if(!sample){bubble('sys','The assistant isn’t available in this view. Open the board on claude.ai while signed in to chat with Claude.');return}
+  busy=true;chat.push({role:'user',content:text});bubble('me',text);const out=bubble('ai','Thinking…');
+  const sendMsgs=chat.slice(-12).map((m,i,a)=>i===a.length-1?{role:'user',content:ctx()+'\n\nMe: '+m.content}:m);
+  if(sendMsgs[0].role!=='user')sendMsgs.shift();
+  try{const r=await sample(sendMsgs,{cache:false,tools:TOOLS,onText:({text})=>{out.textContent=text;msgs.scrollTop=msgs.scrollHeight}});
+    out.textContent=r.text;chat.push({role:'assistant',content:r.text})}
+  catch(e){chat.pop();out.className='m sys';out.textContent=e?.code==='rate_limited'?'Too many requests just now. Give it a minute.':e?.code==='not_granted'?'Claude access wasn’t allowed for this page.':'Something went wrong. Try again in a moment.'}
+  busy=false;
+}
+const CHIPS=['Break my first step into tiny pieces','I only have 15 minutes. What should I do?','Plan my week around my goals','I’m behind and discouraged','Which goal should I focus on this month?'];
+$('chips').innerHTML=CHIPS.map(c=>`<button type="button">${esc(c)}</button>`).join('');
+$('chips').onclick=e=>{const b=e.target.closest('button');if(b)send(b.textContent)};
+function openD(){$('drawer').classList.add('open');if(!msgs.children.length)bubble('ai','Hi! I can see your goals and today’s steps. Ask me to break something down, plan your week, or add steps to your board.');setTimeout(()=>$('askIn').focus(),250)}
+$('askBtn').onclick=openD;$('fab').onclick=openD;$('closeD').onclick=()=>$('drawer').classList.remove('open');
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('drawer').classList.remove('open')});
+$('askForm').addEventListener('submit',e=>{e.preventDefault();const v=$('askIn').value;$('askIn').value='';send(v)});
+$('askIn').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('askForm').requestSubmit()}});
+
+$('freshBtn').onclick=async()=>{
+  if(!sample){$('syncNote').textContent='Fresh steps need Claude, which isn’t available in this view.';return}
+  const b=$('freshBtn');b.disabled=true;b.textContent='Thinking…';
+  try{const r=await sample.json(`Suggest exactly 3 small, concrete action steps for today for someone with ${$('energy').value} to spare. Spread them across different goals, favor goals with fewer finished steps, and make each doable in one sitting. Each step under 90 characters, starting with a verb.
+Goals (id: title, steps done):\n${S.goals.map(g=>`${g.id}: ${g.title}, ${lit(g.id)} done`).join('\n')}
+Return JSON: {"steps":[{"goal_id":"...","text":"..."}]}`,{modelTier:'quick'});
+    const st=(r?.steps||[]).filter(s=>s&&s.text).slice(0,3);
+    if(st.length){const kept=S.items.filter(i=>i.done);S.items=[...kept,...st.map(s=>({gid:goal(s.goal_id)?s.goal_id:'extra',text:String(s.text).slice(0,160),done:false}))];persist();renderToday();renderStats()}
+  }catch(e){$('syncNote').textContent='Couldn’t get fresh steps right now. Try again in a moment.'}
+  b.disabled=false;b.textContent='Fresh steps from Claude';
+};
+
+$('buildBtn').onclick=()=>{$('replace').checked=!!S.sample;$('buildMsg').textContent=sample?'':'Building needs Claude, which isn’t available in this view. You can still add goals by hand.';$('buildD').showModal()};
+$('cancelB').onclick=()=>$('buildD').close();
+$('buildF').addEventListener('submit',async e=>{e.preventDefault();
+  const txt=$('dump').value.trim();if(!txt||!sample)return;
+  const b=$('buildGo');b.disabled=true;b.textContent='Building your board…';$('buildMsg').textContent='Claude is turning your words into goals and daily steps.';
+  try{const r=await sample.json(`Turn this person's hopes for 2027 into an interactive vision board. Create 3 to 7 goals. For each: "area" (one or two words, like Business, Health, Family, Money, Career, Home, Faith, Travel), "title" (a short, inspiring goal under 50 characters, in first person where natural), "vision" (one vivid present-tense line under 110 characters describing life when it's real, in their voice), and "steps" (8 tiny, concrete actions of 10 to 30 minutes each, each under 90 characters, starting with a verb, ordered from first to later). Respect the time and energy they describe. Use only facts they gave; do not invent numbers they didn't mention.
+Their words:\n"""${txt}"""
+Return JSON: {"goals":[{"area":"","title":"","vision":"","steps":[""]}]}`,{modelTier:'default'});
+    const gs=(r?.goals||[]).filter(g=>g&&g.title).slice(0,8).map(g=>({id:uid(),area:String(g.area||'Life').slice(0,30),title:String(g.title).slice(0,80),vision:String(g.vision||'').slice(0,160),steps:(Array.isArray(g.steps)?g.steps:[]).map(s=>String(s).slice(0,160)).slice(0,12)}));
+    if(!gs.length)throw 0;
+    if($('replace').checked){S.goals=gs;S.stars={};S.items=[];S.day=''}else S.goals.push(...gs);
+    S.sample=false;ensureDay();if(!S.items.length)S.items=pickDay();persist();render();$('buildD').close();$('track').scrollTo({left:0})
+  }catch(err){$('buildMsg').textContent=err?.code==='rate_limited'?'Too many requests just now. Try again in a minute.':'That didn’t work. Try again, or add goals by hand.'}
+  b.disabled=false;b.textContent='Build my board';
+});
+
+if(ensureDay())persist();
+render();
+
+(async()=>{
+  sample=await claude.use('sample');
+  if(!sample){$('freshBtn').hidden=true}
+  const db=await claude.use('db'),user=await claude.use('user');
+  const id=user?await user.id().catch(()=>null):null;
+  if(!db||!id)return;
+  ref=db.doc('data/users/'+id+'/board');
+  const timer=setTimeout(()=>$('syncNote').textContent='Saved in this browser. Your account can’t be reached yet.',10000);
+  try{const snap=await ref.get();clearTimeout(timer);const d=snap.exists?snap.data():null;
+    if(d&&Array.isArray(d.goals)&&(d.updated||0)>=(S.updated||0)){S=structuredClone(d);if(ensureDay())persist();else try{localStorage.setItem('vision27',JSON.stringify(S))}catch(e){};render();$('syncNote').textContent='Saved to your Claude account, so it follows you to any device.'}
+    else if(!S.sample||S.updated){flush()}
+    else $('syncNote').textContent='Saved to your Claude account, so it follows you to any device.';
+  }catch(e){clearTimeout(timer)}
+})();
+}
+</script>
+</body>
+</html>
